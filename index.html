@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>航图制片总控 · Aero Film Flight Manual — AIGC 短片与微短剧 24 节点制片统筹全书</title>
+<meta name="description" content="以航空机械翻牌屏与飞行检查单思维打造 AIGC 短片与微短剧 24 节点全流程制片百科，内置排期算力计算器、可筛选 24 节点检查清单、8 大制片管线对比表与 6 大黑匣子复盘案例。">
+<meta name="robots" content="index,follow">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --paper-2: #ebe4d6;
+  --board: #171a20;
+  --board-2: #22262f;
+  --amber: #f5a623;
+  --amber-dim: #c77d0b;
+  --signal: #d9462f;
+  --runway: #1c5e4a;
+  --ink: #1a1d24;
+  --ink-muted: #505663;
+  --border: #cbc2b0;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  line-height: 1.78;
+  background:
+    radial-gradient(circle at 80% 4%, rgba(245,166,35,0.09), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(26,29,36,0.025) 0 1px, transparent 1px 32px),
+    var(--paper);
+}
+a { color: #9c5600; font-weight: 700; text-underline-offset: 3px; }
+a:hover { color: var(--signal); }
+h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+
+/* Hazard Runway Top Strip & Instrument Nav */
+.hazard-strip {
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--board) 0 14px, var(--amber) 14px 28px);
+}
+.cockpit-nav {
+  background: var(--board);
+  color: #f4f1ea;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 3px solid var(--amber);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+}
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.callsign {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+}
+.altimeter-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  background: radial-gradient(circle, #2a303b 0%, #111318 100%);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--amber);
+}
+.callsign strong { display: block; font-size: 16.5px; letter-spacing: 0.08em; }
+.callsign small { display: block; font-family: var(--mono); font-size: 11px; color: #9ca3af; letter-spacing: 0.14em; }
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-tabs a {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #e5e7eb;
+  padding: 5px 11px;
+  background: var(--board-2);
+  border: 1px solid #353b47;
+}
+.nav-tabs a:hover { background: var(--amber); color: #111; border-color: var(--amber); }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 30px 20px 76px; }
+
+/* Solari Mechanical Split-Flap Board */
+.solari-board {
+  background: var(--board);
+  color: #f8fafc;
+  border: 3px solid #0e1014;
+  box-shadow: 0 18px 42px rgba(0,0,0,0.22);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.solari-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #2e3440;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #9ca3af;
+}
+.flap-rows { display: grid; gap: 10px; }
+.flap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #101217;
+  padding: 10px 14px;
+  border: 1px solid #272c36;
+}
+.flap-label { font-family: var(--mono); font-size: 12px; color: #9ca3af; letter-spacing: 0.12em; min-width: 110px; }
+.flap-tiles { display: flex; flex-wrap: wrap; gap: 3px; }
+.flap-char {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 32px;
+  padding: 0 5px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--amber);
+  background: linear-gradient(180deg, #252a34 0 48%, #0b0d11 48% 52%, #1d2129 52% 100%);
+  border: 1px solid #353b47;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Flight Manual Binder Hero */
+.binder-panel {
+  background: #faf7f0;
+  border: 2px solid var(--board);
+  padding: 30px;
+  margin-bottom: 42px;
+  position: relative;
+  box-shadow: 8px 8px 0 var(--board);
+}
+@media (max-width: 680px) { .binder-panel { padding: 20px 16px; } }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.12fr;
+  gap: 30px;
+  align-items: center;
+}
+@media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+.flight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--board);
+  color: var(--amber);
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+}
+.hero-h1 { font-size: clamp(27px, 3.6vw, 42px); line-height: 1.22; margin-bottom: 14px; }
+.hero-lead { color: var(--ink-muted); font-size: 15.5px; margin: 0 0 14px; }
+.gauge-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+@media (max-width: 640px) { .gauge-strip { grid-template-columns: repeat(2, 1fr); } }
+.gauge-box {
+  background: var(--paper-2);
+  border: 1.5px solid var(--board);
+  border-top: 4px solid var(--amber);
+  padding: 10px 12px;
+}
+.gauge-box b { display: block; font-family: var(--mono); font-size: 18px; color: var(--board); }
+.gauge-box span { font-size: 12px; color: var(--ink-muted); }
+
+.chart-photo {
+  border: 2px solid var(--board);
+  background: var(--board);
+  padding: 6px;
+}
+.chart-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.chart-cap {
+  padding: 9px 10px 4px;
+  color: #d1d5db;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Section Divider with Flight Path */
+.sec-head {
+  margin: 54px 0 24px;
+  border-bottom: 2px solid var(--board);
+  padding-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sec-head h2 { margin: 0; font-size: clamp(22px, 2.7vw, 30px); }
+.sec-code {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--amber);
+  color: #111;
+  padding: 4px 10px;
+  border: 1.5px solid var(--board);
+}
+
+/* Flight Plan Calculator */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 880px) { .calc-grid { grid-template-columns: 1fr; } }
+.ctrl-item { margin-bottom: 16px; }
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ctrl-item input[type="range"], .ctrl-item select {
+  width: 100%;
+  accent-color: var(--amber-dim);
+}
+.ctrl-item select {
+  padding: 9px 10px;
+  border: 2px solid var(--board);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+.flight-readout {
+  background: var(--board);
+  color: #f3f4f6;
+  padding: 22px;
+  border: 2px solid #0d0f13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.ro-tile {
+  background: #101217;
+  border: 1px solid #303642;
+  border-left: 4px solid var(--amber);
+  padding: 12px;
+}
+.ro-tile small { display: block; font-family: var(--mono); font-size: 11px; color: #9ca3af; }
+.ro-tile strong { font-family: var(--mono); font-size: 19px; color: var(--amber); }
+
+/* 24-Checkpoint Searchable Flight Deck */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--board);
+  color: #fff;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.f-btn {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border: 1px solid #4b5563;
+  background: #232832;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+.f-btn.active, .f-btn:hover { background: var(--amber); color: #111; border-color: var(--amber); font-weight: 700; }
+.search-input {
+  padding: 8px 12px;
+  border: 1.5px solid var(--amber);
+  background: #101217;
+  color: #fff;
+  font-size: 13.5px;
+  min-width: 240px;
+}
+.progress-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--paper-2);
+  border: 1.5px solid var(--board);
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.chk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1000px) { .chk-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .chk-grid { grid-template-columns: 1fr; } }
+.chk-card {
+  background: #faf7f0;
+  border: 1.5px solid var(--board);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chk-card.done { background: #e8f3ee; border-color: var(--runway); }
+.chk-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chk-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.chk-code { font-family: var(--mono); font-weight: 800; font-size: 12.5px; color: var(--board); }
+.phase-pill { font-size: 11.5px; padding: 2px 7px; font-weight: 700; background: var(--board); color: var(--amber); }
+.risk-pill { font-size: 11px; padding: 2px 7px; font-family: var(--mono); margin-left: auto; border: 1px solid var(--border); }
+.risk-crit { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.risk-high { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.chk-card h3 { font-size: 16.5px; margin: 0; }
+.chk-card p { font-size: 13.8px; color: var(--ink-muted); margin: 0; }
+.chk-meta {
+  border-top: 1px dashed var(--border);
+  padding-top: 9px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: grid;
+  gap: 3px;
+}
+
+/* Responsive @container Tables */
+.tbl-wrap { container-type: inline-size; margin-bottom: 24px; }
+.flt-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #faf7f0;
+  border: 2px solid var(--board);
+  font-size: 14px;
+}
+.flt-table th, .flt-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.flt-table th {
+  background: var(--board);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.flt-table tbody tr:nth-child(even) { background: var(--paper-2); }
+@container (max-width: 720px) {
+  .flt-table thead { display: none; }
+  .flt-table, .flt-table tbody, .flt-table tr, .flt-table td { display: block; width: 100%; }
+  .flt-table tr { border-bottom: 2px solid var(--board); padding: 8px 0; }
+  .flt-table td { padding: 7px 14px; border-bottom: 1px dashed var(--border); }
+  .flt-table td::before {
+    content: attr(data-label) "：";
+    font-weight: 800;
+    color: var(--board);
+    margin-right: 6px;
+  }
+}
+
+/* Blackbox Cases */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 820px) { .cases-grid { grid-template-columns: 1fr; } }
+.blackbox-card {
+  background: #faf7f0;
+  border: 2px solid var(--board);
+  border-left: 6px solid var(--signal);
+  padding: 20px;
+}
+.bb-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--signal);
+  margin-bottom: 8px;
+}
+.blackbox-card h3 { font-size: 17.5px; margin-bottom: 10px; }
+.blackbox-card p { font-size: 14px; color: var(--ink-muted); margin: 0 0 8px; }
+.bb-fix { background: #e8f3ee; padding: 10px 12px; border-left: 3px solid var(--runway); color: #163b2f !important; margin: 0 !important; }
+
+/* Dual Studio Gallery */
+.studio-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 24px;
+}
+@media (max-width: 820px) { .studio-duo { grid-template-columns: 1fr; } }
+
+/* Accordion FAQ */
+.faq-list { display: grid; gap: 10px; }
+details.flt-faq {
+  background: #faf7f0;
+  border: 1.5px solid var(--board);
+}
+details.flt-faq summary {
+  cursor: pointer;
+  padding: 15px 18px;
+  font-weight: 700;
+  font-size: 15.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+details.flt-faq summary::-webkit-details-marker { display: none; }
+details.flt-faq summary::after {
+  content: "OPEN ▸";
+  font-family: var(--mono);
+  font-size: 11.5px;
+  background: var(--board);
+  color: var(--amber);
+  padding: 3px 8px;
+  flex-shrink: 0;
+}
+details.flt-faq[open] summary::after { content: "CLOSE ▾"; background: var(--amber); color: #111; }
+.faq-ans {
+  padding: 12px 18px 16px;
+  border-top: 1px dashed var(--border);
+  color: var(--ink-muted);
+  font-size: 14.5px;
+}
+
+.flt-footer {
+  background: var(--board);
+  color: #cbd5e1;
+  border-top: 5px solid var(--amber);
+  padding: 36px 20px;
+  font-size: 14px;
+}
+.flt-footer a { color: var(--amber); }
+.foot-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 720px) { .foot-inner { grid-template-columns: 1fr; } }
+
+h1, h2, h3 { text-wrap: balance; }
+</style>
+</head>
+<body>
+<div class="hazard-strip" aria-hidden="true"></div>
+<header class="cockpit-nav">
+  <div class="nav-inner">
+    <a class="callsign" href="#top">
+      <div class="altimeter-badge">FLT</div>
+      <div>
+        <strong>航图制片总控 · AERO FILM FLIGHT MANUAL</strong>
+        <small>24-CHECKPOINT AIGC PRODUCTION OPERATIONS CODEX</small>
+      </div>
+    </a>
+    <nav class="nav-tabs" aria-label="航图导航">
+      <a href="#planner">排期预算仪</a>
+      <a href="#checklist">24节点检查单</a>
+      <a href="#pipelines">管线与预算表</a>
+      <a href="#blackbox">6大黑匣子案例</a>
+      <a href="#studios">后期双舱</a>
+      <a href="#faq">10问百科</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="solari-board" aria-label="机械翻牌制片状态板">
+    <div class="solari-top">
+      <span>DEPARTURE BOARD // AIGC MICRO-DRAMA &amp; COMMERCIAL PRODUCTION CONTROL</span>
+      <span>REV 2026.12.15 · ALL SYSTEMS NOMINAL</span>
+    </div>
+    <div class="flap-rows">
+      <div class="flap-row">
+        <span class="flap-label">MISSION ID</span>
+        <div class="flap-tiles"><span class="flap-char">A</span><span class="flap-char">I</span><span class="flap-char">G</span><span class="flap-char">C</span><span class="flap-char">-</span><span class="flap-char">2</span><span class="flap-char">4</span><span class="flap-char">-</span><span class="flap-char">N</span><span class="flap-char">O</span><span class="flap-char">D</span><span class="flap-char">E</span><span class="flap-char">-</span><span class="flap-char">S</span><span class="flap-char">O</span><span class="flap-char">P</span></div>
+        <span class="flap-label" style="text-align:right;color:var(--amber);">CLEARED FOR TAKEOFF</span>
+      </div>
+      <div class="flap-row">
+        <span class="flap-label">TARGET SCOPE</span>
+        <div class="flap-tiles"><span class="flap-char">6</span><span class="flap-char">0</span><span class="flap-char">E</span><span class="flap-char">P</span><span class="flap-char">-</span><span class="flap-char">D</span><span class="flap-char">R</span><span class="flap-char">A</span><span class="flap-char">M</span><span class="flap-char">A</span><span class="flap-char">-</span><span class="flap-char">P</span><span class="flap-char">I</span><span class="flap-char">P</span><span class="flap-char">E</span><span class="flap-char">L</span><span class="flap-char">I</span><span class="flap-char">N</span><span class="flap-char">E</span></div>
+        <span class="flap-label" style="text-align:right;color:#86efac;">ZERO-SKIP CHECKLIST</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="binder-panel hero-grid">
+    <div>
+      <div class="flight-tag">SECTION 00 · FLIGHT DECK BRIEFING · 2026 EDITION</div>
+      <h1 class="hero-h1">AIGC 商业短片与微短剧全流程制片统筹百科（24 节点飞行手册）</h1>
+      <p class="hero-lead">单打独斗做一条 30 秒 AI 炫技混剪靠灵感，但要稳定交付一部 <strong>60 集不断档、人物零换脸、算力预算不爆表、全球多语种过审上线</strong>的商业微短剧或品牌短片，靠的是一套像民航机长起飞检查单一样严谨的工业化制片体系。</p>
+      <p class="hero-lead">本百科完整收录从立项商业测算、三视图资产锁死、动态分镜预演、分层视频队列、达芬奇统色母带到买量复盘的 <strong>24 个强制核验节点</strong>、2 大核心参数对照表、6 起真实翻车黑匣子复盘与 10 大制片高频难题解答。</p>
+      <div class="gauge-strip">
+        <div class="gauge-box"><b>24 节点</b><span>可勾选全流程检查单</span></div>
+        <div class="gauge-box"><b>8 大管线</b><span>成本/画质/周期对照</span></div>
+        <div class="gauge-box"><b>6 起黑匣子</b><span>真实翻车根因排障</span></div>
+        <div class="gauge-box"><b>3.8× 倍率</b><span>科学算力抽卡基准</span></div>
+      </div>
+    </div>
+    <div class="chart-photo">
+      <img src="./images/hero-aviation-desk.jpg" alt="中世纪航空机械高度表、铜制分规、电影取景器与航图制片工作台俯拍主视觉" width="1280" height="720" fetchpriority="high">
+      <div class="chart-cap">
+        <span>FIG 01 // PRODUCTION FLIGHT CONTROL DESK &amp; OPTICS</span>
+        <span>1280×720 · PRIMARY REFERENCE</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="planner">
+    <div class="sec-head">
+      <h2>01 · 剧集制片周期、团队配置与 GPU 算力预算飞行计划器</h2>
+      <span class="sec-code">INSTRUMENT 01</span>
+    </div>
+    <div class="binder-panel calc-grid">
+      <div>
+        <div class="ctrl-item">
+          <label for="epSlider"><span>项目总集数（每集约 90 秒 / 32 镜）</span><strong id="epOut">60 集（约 1,920 镜）</strong></label>
+          <input id="epSlider" type="range" min="10" max="100" step="5" value="60">
+        </div>
+        <div class="ctrl-item">
+          <label for="crewSlider"><span>核心制作团队人数</span><strong id="crewOut">6 人小精锐</strong></label>
+          <input id="crewSlider" type="range" min="1" max="20" step="1" value="6">
+        </div>
+        <div class="ctrl-item">
+          <label for="pipeSel"><span>主力生成管线策略</span></label>
+          <select id="pipeSel">
+            <option value="hybrid" selected>分层混合流（45% 本地开源 + 35% 经济 API + 20% 旗舰英雄镜）</option>
+            <option value="api">全量云端旗舰 API 快打流（免维护硬件，周期最快）</option>
+            <option value="local">私有化 ComfyUI + 3D 灰模流（边际算力极低，适合连载厂牌）</option>
+            <option value="liveai">真人绿幕实拍 + AI 场景重绘混合流（写实演技天花板）</option>
+          </select>
+        </div>
+        <div class="ctrl-item">
+          <label for="rerollSlider"><span>预估平均抽卡倍率（Reroll Multiplier）</span><strong id="rerollOut">4.0×（含返工冗余）</strong></label>
+          <input id="rerollSlider" type="range" min="2" max="7" step="0.5" value="4">
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin:0;">测算口径包含：关键帧底图、视频抽卡算力、AI 配音对口型、后期包装及 15% 不可预见应急备用金。</p>
+      </div>
+      <div class="flight-readout">
+        <div style="font-family:var(--mono);font-size:12px;color:var(--amber);border-bottom:1px solid #2f3542;padding-bottom:8px;display:flex;justify-content:space-between;">
+          <span>FLIGHT PLAN TELEMETRY</span>
+          <span id="tierBadge">STANDARD STUDIO</span>
+        </div>
+        <div class="readout-grid">
+          <div class="ro-tile"><small>预估交付总工期</small><strong id="daysOut">24 天</strong></div>
+          <div class="ro-tile"><small>算力与接口预算</small><strong id="gpuBudgetOut">$6,144</strong></div>
+          <div class="ro-tile"><small>单集综合制作成本</small><strong id="perEpOut">$312 / 集</strong></div>
+          <div class="ro-tile"><small>总生成视频片段数</small><strong id="clipsOut">7,680 条</strong></div>
+        </div>
+        <div id="planSummary" style="font-size:13.5px;color:#d1d5db;background:#101217;padding:12px 14px;border:1px dashed #4b5563;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="sec-head">
+      <h2>02 · 24 节点全流程制片检查单百科（支持按阶段筛选、搜索与实时打勾）</h2>
+      <span class="sec-code">24 CHECKPOINTS</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills" id="phasePills">
+        <button type="button" class="f-btn active" data-phase="all">全部 24 项</button>
+        <button type="button" class="f-btn" data-phase="pre">01 起飞前立项 (6)</button>
+        <button type="button" class="f-btn" data-phase="asset">02 资产与分镜 (6)</button>
+        <button type="button" class="f-btn" data-phase="prod">03 生成与后期 (6)</button>
+        <button type="button" class="f-btn" data-phase="launch">04 审核与复盘 (6)</button>
+      </div>
+      <input type="search" id="chkSearch" class="search-input" placeholder="检索节点、责任岗或交付物，如 LoRA / 调色..." aria-label="检索制片检查单">
+    </div>
+
+    <div class="progress-strip">
+      <span id="chkProgress">飞行自检进度：0 / 24 项已完成（0%）</span>
+      <span id="chkVisible">当前显示：24 项</span>
+    </div>
+
+    <div class="chk-grid" id="chkGrid">
+      
+    <article class="chk-card" data-phase="pre" data-text="flt-01 起飞前立项 题材受众与单集变现模型锁定 总制片 / 策划 开拍前明确目标市场（国内小程序 / 欧美 w2a / 日韩点数 / 免费广告流），倒推单集时长（75–110 秒）与首付费卡点集数，避免拍完才发现单集成本高于 ltv 上限。 《单剧商业测算与卡点定位单》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-01"> <span class="chk-code">FLT-01</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>题材受众与单集变现模型锁定</h3>
+      <p>开拍前明确目标市场（国内小程序 / 欧美 W2A / 日韩点数 / 免费广告流），倒推单集时长（75–110 秒）与首付费卡点集数，避免拍完才发现单集成本高于 LTV 上限。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>总制片 / 策划</span>
+        <span><b>耗时：</b>1.5 天</span>
+        <span><b>交付物：</b>《单剧商业测算与卡点定位单》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="pre" data-text="flt-02 起飞前立项 世界观美术圣经与三色锚定表 美术总监 固化整部剧的主色温、辅色温与禁忌色，挑选 12–16 张统一光影基调的参考图，作为后续所有分镜底图与视频生成模型的全局色彩宪法。 《lookbook 视觉锚定手册》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-02"> <span class="chk-code">FLT-02</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>世界观美术圣经与三色锚定表</h3>
+      <p>固化整部剧的主色温、辅色温与禁忌色，挑选 12–16 张统一光影基调的参考图，作为后续所有分镜底图与视频生成模型的全局色彩宪法。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>美术总监</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《Lookbook 视觉锚定手册》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="pre" data-text="flt-03 起飞前立项 全剧 60 集大纲与黄金前三集精修 总编剧 前 3 集决定 70% 买量生死：第 1 集前 5 秒必出强视觉冲突，第 1 集末尾抛主悬念，第 3 集完成核心情绪爽点兑现，同步检查每一集结尾是否具备跨集追更钩子。 《全剧分集大纲 + 1–10 集定稿剧本》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-03"> <span class="chk-code">FLT-03</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-crit">风险:极高</span>
+      </div>
+      <h3>全剧 60 集大纲与黄金前三集精修</h3>
+      <p>前 3 集决定 70% 买量生死：第 1 集前 5 秒必出强视觉冲突，第 1 集末尾抛主悬念，第 3 集完成核心情绪爽点兑现，同步检查每一集结尾是否具备跨集追更钩子。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>总编剧</span>
+        <span><b>耗时：</b>3 天</span>
+        <span><b>交付物：</b>《全剧分集大纲 + 1–10 集定稿剧本》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="pre" data-text="flt-04 起飞前立项 算力池与云端/本地 gpu 排期锁定 技术制片 (td) 测算整部剧所需抽卡次数（通常按成片镜头的 3.5–5 倍冗余计算），划分开源 comfyui 本地批处理镜头与顶级商用 api 核心镜头比例，预留 20% 应急预算。 《gpu 算力预算与接口配额表》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-04"> <span class="chk-code">FLT-04</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>算力池与云端/本地 GPU 排期锁定</h3>
+      <p>测算整部剧所需抽卡次数（通常按成片镜头的 3.5–5 倍冗余计算），划分开源 ComfyUI 本地批处理镜头与顶级商用 API 核心镜头比例，预留 20% 应急预算。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>技术制片 (TD)</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《GPU 算力预算与接口配额表》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="pre" data-text="flt-05 起飞前立项 声音定位与主角音色声纹建档 声音导演 为 4–6 位主要角色锁定专属音色模型或配音演员声样，约定情绪跨度（耳语、愤怒、哭腔、旁白）的语速基准，防止后半程角色音色飘移。 《主角声纹样本与台词情绪规范》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-05"> <span class="chk-code">FLT-05</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>声音定位与主角音色声纹建档</h3>
+      <p>为 4–6 位主要角色锁定专属音色模型或配音演员声样，约定情绪跨度（耳语、愤怒、哭腔、旁白）的语速基准，防止后半程角色音色飘移。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>声音导演</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《主角声纹样本与台词情绪规范》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="pre" data-text="flt-06 起飞前立项 目录树与版本命名规范强制上线 制片统筹 统一文件命名规则（如 ep01_sc04_sh12_v03.mp4），杜绝“最终版_改2_真最终版”引发的剪辑素材错乱，确保多地远程协作成员秒级检索。 《云盘资产目录与版本命名协议》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-06"> <span class="chk-code">FLT-06</span></label>
+        <span class="phase-pill phase-pre">起飞前立项</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>目录树与版本命名规范强制上线</h3>
+      <p>统一文件命名规则（如 EP01_SC04_SH12_V03.mp4），杜绝“最终版_改2_真最终版”引发的剪辑素材错乱，确保多地远程协作成员秒级检索。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>制片统筹</span>
+        <span><b>耗时：</b>0.5 天</span>
+        <span><b>交付物：</b>《云盘资产目录与版本命名协议》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-07 资产与分镜 主角多角度三视图与微表情表 角色资产组 制作每位主角的正面、45° 侧脸、正侧、背面三视图，并补充 8 种高频情绪特写与 3 套换装定妆照，训练轻量角色 lora 或建立多参考锚点库。 《主角一致性资产包 + lora 权重》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-07"> <span class="chk-code">FLT-07</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-crit">风险:极高</span>
+      </div>
+      <h3>主角多角度三视图与微表情表</h3>
+      <p>制作每位主角的正面、45° 侧脸、正侧、背面三视图，并补充 8 种高频情绪特写与 3 套换装定妆照，训练轻量角色 LoRA 或建立多参考锚点库。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>角色资产组</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《主角一致性资产包 + LoRA 权重》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-08 资产与分镜 核心高频场景 3d 白模与机位图 场景资产组 对出现超过 5 集的主场景（如总裁办公室、雨夜公寓、古风大殿）搭建低面数 3d 白模，导出俯视机位轴线图与多角度 depth 深度底图，彻底根治建筑穿帮。 《核心场景 3d 白模与机位轴线库》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-08"> <span class="chk-code">FLT-08</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>核心高频场景 3D 白模与机位图</h3>
+      <p>对出现超过 5 集的主场景（如总裁办公室、雨夜公寓、古风大殿）搭建低面数 3D 白模，导出俯视机位轴线图与多角度 Depth 深度底图，彻底根治建筑穿帮。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>场景资产组</span>
+        <span><b>耗时：</b>2.5 天</span>
+        <span><b>交付物：</b>《核心场景 3D 白模与机位轴线库》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-09 资产与分镜 分镜文字脚本拆解与景别配比审校 执行导演 按每集 28–36 镜拆解文字分镜表，核查特写/中景/全景比例（竖屏短剧建议近景与特写占 55% 以上），标明每一镜的时长、运镜方向与对白字数。 《全剧分镜 excel 总表》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-09"> <span class="chk-code">FLT-09</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>分镜文字脚本拆解与景别配比审校</h3>
+      <p>按每集 28–36 镜拆解文字分镜表，核查特写/中景/全景比例（竖屏短剧建议近景与特写占 55% 以上），标明每一镜的时长、运镜方向与对白字数。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>执行导演</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《全剧分镜 Excel 总表》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-10 资产与分镜 关键帧首尾静态母图批量出图 ai 绘图组 先完成所有镜头的首帧（复杂动作加做尾帧）静态图验收，确认人物服装配饰、光影方向与视线落点全部吻合后，才允许放行进入视频生成环节。 《审定首尾关键帧序列图库》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-10"> <span class="chk-code">FLT-10</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>关键帧首尾静态母图批量出图</h3>
+      <p>先完成所有镜头的首帧（复杂动作加做尾帧）静态图验收，确认人物服装配饰、光影方向与视线落点全部吻合后，才允许放行进入视频生成环节。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>AI 绘图组</span>
+        <span><b>耗时：</b>3 天</span>
+        <span><b>交付物：</b>《审定首尾关键帧序列图库》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-11 资产与分镜 动态故事板（animatic）节奏预演 剪辑师 把审定静态关键帧配上干声对白粗剪成带时间的动态分镜视频，提前验证单集节奏是否拖沓、反转卡点够不够脆，此时改戏成本几乎为零。 《全剧动态分镜预演粗剪版》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-11"> <span class="chk-code">FLT-11</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>动态故事板（Animatic）节奏预演</h3>
+      <p>把审定静态关键帧配上干声对白粗剪成带时间的动态分镜视频，提前验证单集节奏是否拖沓、反转卡点够不够脆，此时改戏成本几乎为零。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>剪辑师</span>
+        <span><b>耗时：</b>1.5 天</span>
+        <span><b>交付物：</b>《全剧动态分镜预演粗剪版》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="asset" data-text="flt-12 资产与分镜 关键道具与标志物高精特写定版 道具美术 对推动剧情的核心道具（契约书、玉佩、怀表、手机聊天界面）单独渲染高清规范图，防止不同镜头里道具外观随机变形。 《关键叙事道具参考图集》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-12"> <span class="chk-code">FLT-12</span></label>
+        <span class="phase-pill phase-asset">资产与分镜</span>
+        <span class="risk-pill risk-std">风险:低</span>
+      </div>
+      <h3>关键道具与标志物高精特写定版</h3>
+      <p>对推动剧情的核心道具（契约书、玉佩、怀表、手机聊天界面）单独渲染高清规范图，防止不同镜头里道具外观随机变形。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>道具美术</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《关键叙事道具参考图集》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-13 生成与后期 分层视频生成队列（常规镜 vs 英雄镜） ai 视频组 将镜头按难度分 a/b/c 三级：c 级空镜与微动用本地开源批跑，b 级常规对话走主力图生视频，a 级哭戏/动作/高潮反转集中预算调顶级模型精抽。 《分级视频成片素材池》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-13"> <span class="chk-code">FLT-13</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-crit">风险:极高</span>
+      </div>
+      <h3>分层视频生成队列（常规镜 vs 英雄镜）</h3>
+      <p>将镜头按难度分 A/B/C 三级：C 级空镜与微动用本地开源批跑，B 级常规对话走主力图生视频，A 级哭戏/动作/高潮反转集中预算调顶级模型精抽。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>AI 视频组</span>
+        <span><b>耗时：</b>4 天</span>
+        <span><b>交付物：</b>《分级视频成片素材池》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-14 生成与后期 角色对白唇形同步与面部微修 后期合成组 对特写对白镜头执行高精度 lip-sync 对口型处理，并对偶发崩坏的手指、瞳孔反光或牙齿闪烁进行局部 inpaint 精修，确保大屏特写经得起审视。 《对口型与面部修复成片》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-14"> <span class="chk-code">FLT-14</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>角色对白唇形同步与面部微修</h3>
+      <p>对特写对白镜头执行高精度 Lip-Sync 对口型处理，并对偶发崩坏的手指、瞳孔反光或牙齿闪烁进行局部 Inpaint 精修，确保大屏特写经得起审视。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>后期合成组</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《对口型与面部修复成片》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-15 生成与后期 4k 超分、去闪烁与统一胶片颗粒 视觉品控组 统一将不同视频模型产出的素材过一遍光流去闪烁（deflicker）与轻度超分，最后叠加 2.5% 统一 35mm 颗粒，抹平跨模型纹理频段差异。 《画质标准化精剪母版》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-15"> <span class="chk-code">FLT-15</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>4K 超分、去闪烁与统一胶片颗粒</h3>
+      <p>统一将不同视频模型产出的素材过一遍光流去闪烁（Deflicker）与轻度超分，最后叠加 2.5% 统一 35mm 颗粒，抹平跨模型纹理频段差异。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>视觉品控组</span>
+        <span><b>耗时：</b>1.5 天</span>
+        <span><b>交付物：</b>《画质标准化精剪母版》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-16 生成与后期 全剧 3d lut 一级校色与暗部黑位拉齐 调色师 在达芬奇中按场次统一白平衡、肤色向量线与 ire 黑位底线，让同一场戏里由不同算力节点生成的 30 个镜头拥有浑然一体的电影调性。 《全剧统色调色母版》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-16"> <span class="chk-code">FLT-16</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>全剧 3D LUT 一级校色与暗部黑位拉齐</h3>
+      <p>在达芬奇中按场次统一白平衡、肤色向量线与 IRE 黑位底线，让同一场戏里由不同算力节点生成的 30 个镜头拥有浑然一体的电影调性。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>调色师</span>
+        <span><b>耗时：</b>1.5 天</span>
+        <span><b>交付物：</b>《全剧统色调色母版》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-17 生成与后期 拟音 foley、氛围声与侧链混音母带 混音师 补齐脚步、衣料摩擦、杯盏碰撞与情绪转场冲击音（riser/hit），对白与 bgm 挂侧链避让，最终按 -14 lufs / -1.0 dbtp 规范输出母带。 《分轨 stem + 标准化混音母带》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-17"> <span class="chk-code">FLT-17</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>拟音 Foley、氛围声与侧链混音母带</h3>
+      <p>补齐脚步、衣料摩擦、杯盏碰撞与情绪转场冲击音（Riser/Hit），对白与 BGM 挂侧链避让，最终按 -14 LUFS / -1.0 dBTP 规范输出母带。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>混音师</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《分轨 Stem + 标准化混音母带》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="prod" data-text="flt-18 生成与后期 竖屏安全区字幕与动态花字包装 包装剪辑 避开底部评论栏与右侧点赞图标热区，将双语字幕锁定在竖屏中下安全带，重要反转词加克制强调色，确保无声地铁刷屏同样秒懂剧情。 《全平台安全区成品成片》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-18"> <span class="chk-code">FLT-18</span></label>
+        <span class="phase-pill phase-prod">生成与后期</span>
+        <span class="risk-pill risk-std">风险:低</span>
+      </div>
+      <h3>竖屏安全区字幕与动态花字包装</h3>
+      <p>避开底部评论栏与右侧点赞图标热区，将双语字幕锁定在竖屏中下安全带，重要反转词加克制强调色，确保无声地铁刷屏同样秒懂剧情。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>包装剪辑</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《全平台安全区成品成片》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-19 审核与复盘 多语种本地化配音与文化敏感度审校 出海本地化组 出海版本严禁直译成语与网络梗，由母语编审重写地道口语台词并复核宗教、手势、计量单位与法律常识细节，避免上线即遭投诉下架。 《多语种本土化交付成片》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-19"> <span class="chk-code">FLT-19</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>多语种本地化配音与文化敏感度审校</h3>
+      <p>出海版本严禁直译成语与网络梗，由母语编审重写地道口语台词并复核宗教、手势、计量单位与法律常识细节，避免上线即遭投诉下架。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>出海本地化组</span>
+        <span><b>耗时：</b>2 天</span>
+        <span><b>交付物：</b>《多语种本土化交付成片》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-20 审核与复盘 内容合规分级与平台审核自查表 合规法务组 逐帧筛查血腥、敏感标识、ai 生成内容披露标签（synthetic media label）与音乐字体商用授权书，不同分级渠道严格物理隔离账号与域名。 《全链路版权与合规放行单》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-20"> <span class="chk-code">FLT-20</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-crit">风险:极高</span>
+      </div>
+      <h3>内容合规分级与平台审核自查表</h3>
+      <p>逐帧筛查血腥、敏感标识、AI 生成内容披露标签（Synthetic Media Label）与音乐字体商用授权书，不同分级渠道严格物理隔离账号与域名。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>合规法务组</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《全链路版权与合规放行单》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-21 审核与复盘 15 组高点击投放贴片素材（hook variants） 买量编导 从前 8 集中截取 5 个最具冲击力的冲突瞬间，搭配 3 套不同开篇 3 秒钩子与悬念配音，一次性产出 15 条 a/b 测试投流素材。 《15 条首测买量素材包》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-21"> <span class="chk-code">FLT-21</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>15 组高点击投放贴片素材（Hook Variants）</h3>
+      <p>从前 8 集中截取 5 个最具冲击力的冲突瞬间，搭配 3 套不同开篇 3 秒钩子与悬念配音，一次性产出 15 条 A/B 测试投流素材。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>买量编导</span>
+        <span><b>耗时：</b>1.5 天</span>
+        <span><b>交付物：</b>《15 条首测买量素材包》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-22 审核与复盘 高转化剧集海报、封面图与预告片 宣发设计 输出 9:16 竖版封面、16:9 横版头图与 1:1 信息流缩略图三套尺寸，主视觉人物眼神聚焦、高对比标题清晰，首屏加载压缩至 150 kb 以内。 《全尺寸宣发视觉套件》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-22"> <span class="chk-code">FLT-22</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-std">风险:中</span>
+      </div>
+      <h3>高转化剧集海报、封面图与预告片</h3>
+      <p>输出 9:16 竖版封面、16:9 横版头图与 1:1 信息流缩略图三套尺寸，主视觉人物眼神聚焦、高对比标题清晰，首屏加载压缩至 150 KB 以内。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>宣发设计</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《全尺寸宣发视觉套件》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-23 审核与复盘 首日漏斗监测（3秒完播 / 卡点转化率） 投放运营 上线 24 小时内盯紧第 1 集 3 秒留存、前 5 集流失曲线与卡点集付费率；若某一集出现异常断崖掉线，24 小时内热替换剪辑节奏。 《d1–d7 留存与 roas 诊断看板》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-23"> <span class="chk-code">FLT-23</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-high">风险:高</span>
+      </div>
+      <h3>首日漏斗监测（3秒完播 / 卡点转化率）</h3>
+      <p>上线 24 小时内盯紧第 1 集 3 秒留存、前 5 集流失曲线与卡点集付费率；若某一集出现异常断崖掉线，24 小时内热替换剪辑节奏。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>投放运营</span>
+        <span><b>耗时：</b>持续 7 天</span>
+        <span><b>交付物：</b>《D1–D7 留存与 ROAS 诊断看板》</span>
+      </div>
+    </article>
+
+    <article class="chk-card" data-phase="launch" data-text="flt-24 审核与复盘 资产入库归档与黑匣子项目复盘 总制片 把本剧沉淀的角色 lora、场景白模、高转化提示词模板与实际成本偏差表全部归档，让下一部剧的制作周期直接缩短 30% 以上。 《黑匣子复盘报告 + 可复用资产库》">
+      <div class="chk-top">
+        <label class="chk-toggle"><input type="checkbox" class="flt-box" data-id="FLT-24"> <span class="chk-code">FLT-24</span></label>
+        <span class="phase-pill phase-launch">审核与复盘</span>
+        <span class="risk-pill risk-std">风险:低</span>
+      </div>
+      <h3>资产入库归档与黑匣子项目复盘</h3>
+      <p>把本剧沉淀的角色 LoRA、场景白模、高转化提示词模板与实际成本偏差表全部归档，让下一部剧的制作周期直接缩短 30% 以上。</p>
+      <div class="chk-meta">
+        <span><b>责任岗：</b>总制片</span>
+        <span><b>耗时：</b>1 天</span>
+        <span><b>交付物：</b>《黑匣子复盘报告 + 可复用资产库》</span>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="pipelines">
+    <div class="sec-head">
+      <h2>03 · 八大 AIGC 影像制片管线与团队产能预算双对照矩阵</h2>
+      <span class="sec-code">DATA TABLES 01–02</span>
+    </div>
+
+    <h3 style="font-size:19px;margin-bottom:10px;">表 1：2026 八大主流 AIGC 短片与微短剧制片管线技术经济性对比</h3>
+    <div class="tbl-wrap">
+      <table class="flt-table">
+        <thead>
+          <tr>
+            <th>制片管线方案</th>
+            <th>人物一致性</th>
+            <th>单集参考算力成本</th>
+            <th>成片视觉上限</th>
+            <th>核心瓶颈与适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="管线方案"><strong>1. 纯旗舰商业 API 直出流</strong></td>
+            <td data-label="人物一致性">★★★★☆</td>
+            <td data-label="单集算力">$140 – $260</td>
+            <td data-label="视觉上限">高电影质感</td>
+            <td data-label="瓶颈场景">零硬件门槛但高并发排队贵，适合品牌宣传片与试水样片</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>2. 分层混合队列流（主流推荐）</strong></td>
+            <td data-label="人物一致性">★★★★☆</td>
+            <td data-label="单集算力">$55 – $110</td>
+            <td data-label="视觉上限">商业发行级</td>
+            <td data-label="瓶颈场景">需懂镜头分级调度，性价比最高，60 集出海微短剧首选</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>3. 3D 灰模 + ControlNet 转绘流</strong></td>
+            <td data-label="人物一致性">★★★★★</td>
+            <td data-label="单集算力">$35 – $70</td>
+            <td data-label="视觉上限">零空间穿帮</td>
+            <td data-label="瓶颈场景">前期需 3D 建模师搭白模，最适合长篇玄幻、机甲与复杂打斗</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>4. 角色 LoRA + 开源 ComfyUI 私有集群</strong></td>
+            <td data-label="人物一致性">★★★★★</td>
+            <td data-label="单集算力">$18 – $40</td>
+            <td data-label="视觉上限">强风格定制</td>
+            <td data-label="瓶颈场景">需要专职 TD 维护工作流，二次元漫剧与固定画风厂牌印钞机</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>5. Live2D / 动捕驱动 + AI 氛围背景</strong></td>
+            <td data-label="人物一致性">★★★★★</td>
+            <td data-label="单集算力">$12 – $25</td>
+            <td data-label="视觉上限">二次元番剧感</td>
+            <td data-label="瓶颈场景">大幅度转身受限，但对话口型极准，适合悬疑吐槽与恋爱番</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>6. 真人实拍棚景 + AI 替换背景/特效</strong></td>
+            <td data-label="人物一致性">★★★★★</td>
+            <td data-label="单集算力">$90 – $180</td>
+            <td data-label="视觉上限">院线级演技</td>
+            <td data-label="瓶颈场景">需基础绿幕拍摄班底，彻底解决手部交互与哭戏微表情短板</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>7. 动态有声漫画（Motion Comic）流</strong></td>
+            <td data-label="人物一致性">★★★★☆</td>
+            <td data-label="单集算力">$10 – $22</td>
+            <td data-label="视觉上限">高密度叙事</td>
+            <td data-label="瓶颈场景">2.5D 图层视差+局部特效，日更产能极快，适合网文快改试水</td>
+          </tr>
+          <tr>
+            <td data-label="管线方案"><strong>8. 实时引擎 UE5 + AI 材质/配音流</strong></td>
+            <td data-label="人物一致性">★★★★★</td>
+            <td data-label="单集算力">$45 – $95</td>
+            <td data-label="视觉上限">3A 游戏过场</td>
+            <td data-label="瓶颈场景">前期资产搭建周期长，但复用率极高，适合多季 IP 长线开发</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:19px;margin:28px 0 10px;">表 2：六档团队规模与月度成片产能配置参照表</h3>
+    <div class="tbl-wrap">
+      <table class="flt-table">
+        <thead>
+          <tr>
+            <th>团队档位</th>
+            <th>核心岗位编成</th>
+            <th>月均产能（90秒/集）</th>
+            <th>硬件/云算力建议</th>
+            <th>核心风控抓手</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="团队档位"><strong>1 人超级个体</strong></td>
+            <td data-label="核心岗位">全能导演（编+绘+生+剪）</td>
+            <td data-label="月产能">12 – 20 集 / 月</td>
+            <td data-label="算力建议">单张 4090/5090 + 云 API</td>
+            <td data-label="风控抓手">聚焦单一强风格，严控单集镜头不超过 24 镜</td>
+          </tr>
+          <tr>
+            <td data-label="团队档位"><strong>3 人极客小队</strong></td>
+            <td data-label="核心岗位">编导剪 1 + 美术 1 + 视频混音 1</td>
+            <td data-label="月产能">45 – 60 集 / 月</td>
+            <td data-label="算力建议">2 台高显存工作站 + 按量云</td>
+            <td data-label="风控抓手">强制执行动态分镜预演，减少 40% 废片</td>
+          </tr>
+          <tr>
+            <td data-label="团队档位"><strong>6–8 人标准厂牌</strong></td>
+            <td data-label="核心岗位">制片 1 + 编剧 1 + 美术 2 + 视频 2 + 后期 2</td>
+            <td data-label="月产能">120 – 180 集 / 月</td>
+            <td data-label="算力建议">自建 4–8 卡节点 + 商业 VIP 池</td>
+            <td data-label="风控抓手">全量落地本手册 24 节点与双周黑匣子复盘</td>
+          </tr>
+          <tr>
+            <td data-label="团队档位"><strong>15 人并行矩阵</strong></td>
+            <td data-label="核心岗位">双导演组并行 + 专职 TD + 专职买量</td>
+            <td data-label="月产能">300 – 420 集 / 月</td>
+            <td data-label="算力建议">多卡液冷机柜 + 自动调度队列</td>
+            <td data-label="风控抓手">资产库跨剧复用，建立标准化质检退回率 KPI</td>
+          </tr>
+          <tr>
+            <td data-label="团队档位"><strong>30+ 工业化基地</strong></td>
+            <td data-label="核心岗位">剧本中台 + 资产中台 + 投放数据中台</td>
+            <td data-label="月产能">600 – 1,000 集 / 月</td>
+            <td data-label="算力建议">混合云弹性集群 + 私有微调模型</td>
+            <td data-label="风控抓手">按 D1/D7 ROAS 自动触发加拍续集或止损机制</td>
+          </tr>
+          <tr>
+            <td data-label="团队档位"><strong>出海多语发行组</strong></td>
+            <td data-label="核心岗位">本地化审校 + AI 译配 + W2A 增长</td>
+            <td data-label="月产能">6–10 部剧 / 月译制</td>
+            <td data-label="算力建议">唇形同步专用云节点</td>
+            <td data-label="风控抓手">纯净无字母版 + M&amp;E 音轨 + 区域合规分级</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="blackbox">
+    <div class="sec-head">
+      <h2>04 · 六起真实 AIGC 制片事故黑匣子复盘（含根因与排障闭环）</h2>
+      <span class="sec-code">INCIDENT LOGS</span>
+    </div>
+    <div class="cases-grid">
+      
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 01 · 预算失控</span><span>BLACKBOX LOG</span></div>
+      <h3>无分级盲目全量调用顶级商用视频 API，60 集算力超支 240%</h3>
+      <p><strong>事故根因：</strong>全剧 1,800 个镜头未区分空镜、微动对话与高难动作，平均每镜抽卡 7.4 次，单集仅生成费就飙升至 $190。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>上线 FLT-13 分级队列：45% 固定机位对话与空镜切回本地 ComfyUI / 经济模型，35% 中景用首尾帧锁定降抽卡至 2.2 次，仅 20% 英雄镜用旗舰 API，整剧算力费直降 61%。</p>
+    </article>
+
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 02 · 跨集换脸</span><span>BLACKBOX LOG</span></div>
+      <h3>第 18 集后女主换装导致模型识别漂移，观众评论区狂刷“换演员了”</h3>
+      <p><strong>事故根因：</strong>前期仅用 1 张正脸定妆照做参考，换装后服装颜色与发型改变导致面容特征权重被稀释。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>补齐 FLT-07 三视图 + 8 表情表并训练轻量 Rank-32 角色 LoRA，同时在首帧图阶段由人工质检官统一把关，角色脸部辨识度稳定在 95% 以上。</p>
+    </article>
+
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 03 · 节奏断崖</span><span>BLACKBOX LOG</span></div>
+      <h3>第 1 集前 20 秒铺垫世界观旁白，买量 3 秒流失率高达 78%</h3>
+      <p><strong>事故根因：</strong>沿用传统长剧“先交代背景再进冲突”的写法，手机信息流观众根本不给耐心。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>按 FLT-11 动态分镜阶段大刀砍掉开篇 18 秒空镜旁白，直接切入“雨夜撕毁契约”强冲突画面，3 秒完播率由 22% 拉升至 49%，CPI 直接腰斩。</p>
+    </article>
+
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 04 · 视听割裂</span><span>BLACKBOX LOG</span></div>
+      <h3>3 个外包剪辑分别用不同调色和音量导出，合集连看像拼凑集锦</h3>
+      <p><strong>事故根因：</strong>缺乏 FLT-16/FLT-17 统一母版规范，A 集偏冷青、B 集偏暖黄，背景音乐忽大忽小。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>集中收回达芬奇终混权，全剧挂载统一 3D LUT + IRE 6 黑位规范 + -14 LUFS 响度标准化，外包只负责粗剪工程文件。</p>
+    </article>
+
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 05 · 审核退片</span><span>BLACKBOX LOG</span></div>
+      <h3>未做 AI 合成标注与音效商用凭证归档，海外平台临上线被批量驳回</h3>
+      <p><strong>事故根因：</strong>背景音效混入了未授权免版税争议素材，且未按平台新规勾选合成媒体声明。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>建立 FLT-20 版权凭证包（全部音乐/字体/模型商用许可编号入表），并预设各渠道合规披露清单，二次提审 4 小时一次通过。</p>
+    </article>
+
+    <article class="blackbox-card">
+      <div class="bb-head"><span>CASE 06 · 协作崩盘</span><span>BLACKBOX LOG</span></div>
+      <h3>12 人远程团队群里互发文件，上线版本误用了未去水印的旧测试镜</h3>
+      <p><strong>事故根因：</strong>缺少 FLT-06 统一版本号命名与只读母版目录，剪辑师从聊天记录随手拖入旧文件。</p>
+      <p class="bb-fix"><strong>排障闭环：</strong>推行 EP/SC/SH/V 四段命名规范与“待审区 / 已过审母版区”物理分目录隔离，零失误完成后续 4 部连载交付。</p>
+    </article>
+    </div>
+  </section>
+
+  <section id="studios">
+    <div class="sec-head">
+      <h2>05 · 终混调色舱、配音拟音舱与垂直行业资料核验</h2>
+      <span class="sec-code">POST-PRODUCTION DECK</span>
+    </div>
+
+    <div class="studio-duo">
+      <figure class="chart-photo" style="margin:0;">
+        <img src="./images/post-suite.jpg" alt="电影级达芬奇调色控制面板与专业色彩监视器终混套间实景" width="1024" height="576" loading="lazy" decoding="async">
+        <figcaption class="chart-cap">
+          <span>FIG 02 // COLOR GRADING &amp; BLACK-FLOOR CALIBRATION SUITE</span>
+          <span>1024×576 · REC.709 / ACES</span>
+        </figcaption>
+      </figure>
+      <figure class="chart-photo" style="margin:0;">
+        <img src="./images/audio-deck.jpg" alt="广电级多轨音频混音控制台与人声配音母带工作台实景" width="1024" height="576" loading="lazy" decoding="async">
+        <figcaption class="chart-cap">
+          <span>FIG 03 // DIALOGUE DUBBING &amp; -14 LUFS MASTERING CONSOLE</span>
+          <span>1024×576 · 48kHz / 24-BIT</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="binder-panel" style="margin-bottom:0;">
+      <h3 style="font-size:21px;margin-bottom:10px;">为什么最后 10% 的后期统色与合规调研，决定整部剧的商业天花板？</h3>
+      <p style="color:var(--ink-muted);font-size:15px;">把 1,900 个 AI 生成片段直接剪在一起，观众一眼就能闻出“拼接感”；只要经过上面两套后期舱——<strong>统一 3D LUT + 统一暗部底线 + 统一胶片颗粒 + 真实环境拟音与 -14 LUFS 响度母带</strong>——整部剧立刻会跃升到专业影视发行品质。</p>
+      <p style="color:var(--ink-muted);font-size:15px;margin-bottom:0;">同样重要的是立项前对发行渠道与细分赛道的事实核验。当制片团队研究成熟向成人短剧、AI 短剧、成人动漫、漫画、小说及 AI 创作平台的品牌定位与官方入口时，市场上充斥着大量蹭名仿冒站与错误二手传闻；建议通过专注公开品牌资料索引与官方域名核验的 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>（仅提供客观文字档案索引，不托管视频播放与下载）进行前置交叉核对，确保行业对标与渠道清单真实可靠。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <h2>06 · AIGC 商业制片与统筹高频十问（深度 FAQ）</h2>
+      <span class="sec-code">10-ITEM FAQ</span>
+    </div>
+    <div class="faq-list">
+      
+    <details class="flt-faq" open>
+      <summary>1. 一部 60 集、单集 90 秒的 AI 微短剧，标准工业化周期需要多久？</summary>
+      <div class="faq-ans">采用本手册 24 节点流程，一个 5–8 人熟练团队通常需要 21–28 天完成首部成片（前期资产与动态分镜 7 天、关键帧与视频生成 10 天、合成调色混音 6 天、本地化与买量素材 4 天）；当角色与场景资产库沉淀后，续集或同世界观新剧可压缩至 12–15 天。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>2. 动态故事板（Animatic）真的不能省吗？跳过直接生视频不是更快？</summary>
+      <div class="faq-ans">跳过 Animatic 是新手团队最大的成本黑洞。视频生成返工 1 次就要重花算力、重做对口型与重剪辑；而在静态图配干声阶段做预演，删改 10 个废镜头只需 20 分钟且零算力成本，通常能为整部剧省下 35% 以上的无效抽卡费。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>3. 怎么在立项阶段科学预留 AI 视频抽卡冗余预算？</summary>
+      <div class="faq-ans">不要按“成片 1,500 镜 × 单镜报价”做死预算。真实生产中，固定机位微动抽卡比约 1.8:1，常规对话约 3:1，复杂肢体互动/打斗可达 6:1–8:1。综合全剧按 3.8×–4.5× 抽卡倍率做预算最贴近真实账单。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>4. 3 人超小团队怎么裁剪这套 24 节点手册而不至于流程太重？</summary>
+      <div class="faq-ans">3 人团队可合并角色：1 人兼任总制片+编剧+剪辑（守住 FLT-01/03/11/18），1 人兼任美术+资产+关键帧（守住 FLT-02/07/10），1 人兼任视频生成+后期+混音（守住 FLT-13/15/17），核心不可省略的是资产三视图、动态预演与统色母带三大闸口。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>5. AI 短剧里最容易让观众出戏的三个细节是什么？</summary>
+      <div class="faq-ans">排名第一是“嘴型和情绪节奏对不上声音”；排名第二是“上一镜和下一镜的人物衣领、耳环或光源方向突变”；排名第三是“全程 0.6 倍慢动作漂浮感”。按 FLT-14/15/16 逐项清零后，观感立刻迈入商业发行级。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>6. 商用音乐、音效和字体在 AI 短剧里容易踩什么版权坑？</summary>
+      <div class="faq-ans">很多团队花了大价钱买视频模型会员，却在结尾随便用了非商用免费字体或短视频平台热门歌，导致海外投放被版权方静音甚至封号。务必统一采购带全局商业授权书的曲库（如 Epidemic Sound / Artlist）和开源可商用字体（思源黑体/宋体、Inter 等）。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>7. 一部剧做多语言出海时，应该先剪完中文版再翻译，还是同步做？</summary>
+      <div class="faq-ans">最佳做法是保留“无字幕纯净画面母版（Textless Master）”与“纯环境拟音+配乐无对白音轨（M&E Track）”。只要中文版锁剪，各语种团队直接拿纯净母版 + M&E 轨叠加对应配音、对口型与字幕，出海扩语种效率提升 5 倍。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>8. 面对频繁更换模型版本，团队如何避免项目做到一半画风断裂？</summary>
+      <div class="faq-ans">制片铁律：<strong>单部剧制作期内锁死底层主模型版本号与种子策略</strong>。新模型再强也只放入“下一部剧测试沙盒”，严禁在做到第 35 集时临时切换底层模型，防止前后半部质感割裂。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>9. 如何评估买量测试期要不要继续加预算放量？</summary>
+      <div class="faq-ans">重点看三个阶梯指标：信息流 3 秒完播率 ≥ 38%、前 5 集平均留存衰减斜率平缓、以及首付费卡点解锁率达到目标区域基准（北美通常 ≥ 8%–12%，东南亚混变看人均广告展示次数）。三项不达标先换前 3 集剪辑与 Hook 素材，切忌盲目砸钱。</div>
+    </details>
+
+    <details class="flt-faq">
+      <summary>10. 制片团队在立项调研不同垂直短剧和 AI 平台生态时，如何避免误入仿冒站点？</summary>
+      <div class="faq-ans">调研行业垂类平台（包括常规短剧与 18+ 成人向细分平台）时，应交叉核验官方发布渠道与专注品牌事实整理、官方入口核验的第三方资料目录，切勿轻信搜索广告位上的同名克隆域名或非官方下载器。</div>
+    </details>
+    </div>
+  </section>
+</main>
+
+<footer class="flt-footer">
+  <div class="foot-inner">
+    <div>
+      <strong style="color:var(--amber);font-size:16px;">航图制片总控 · AERO FILM FLIGHT MANUAL</strong>
+      <p style="margin:8px 0 0;">专为 AIGC 短片导演、微短剧制片统筹与多语种出海发行团队打造的 24 节点工业化飞行检查手册。纯静态原生 HTML/CSS/JS 构建，零外部脚本依赖。</p>
+    </div>
+    <div>
+      <strong style="color:var(--amber);">垂类品牌资料与入口核验</strong>
+      <p style="margin:8px 0 0;">如需查询成人短剧、AI 短剧、动漫、漫画、小说、写真及 AI 平台的公开品牌事实目录与官方域名核验（仅做客观资料索引，不提供播放与下载），可参考 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>。</p>
+      <p style="margin:8px 0 0;font-size:12px;opacity:0.75;">© 2026 Aero Film Flight Manual · GitHub Pages Edition · 2026-12-15</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Flight Plan Calculator
+  const epS = document.getElementById('epSlider');
+  const crewS = document.getElementById('crewSlider');
+  const pipeS = document.getElementById('pipeSel');
+  const rerollS = document.getElementById('rerollSlider');
+
+  const pipeCfg = {
+    hybrid: { clipCost: 0.72, crewRate: 110, speed: 1.0, tier: 'HYBRID BALANCED', note: '推荐配置：45% 本地批跑空镜 + 35% 经济 API 对话 + 20% 旗舰英雄镜，画质与成本最优平衡。' },
+    api:    { clipCost: 1.45, crewRate: 120, speed: 0.78, tier: 'EXPRESS CLOUD API', note: '最快上线方案：省去本地硬件运维，但抽卡倍率超过 4.5× 时预算会迅速放大，须严守 Animatic 审片闸口。' },
+    local:  { clipCost: 0.34, crewRate: 135, speed: 1.18, tier: 'PRIVATE COMFY CLUSTER', note: '长线连载最优：前期需投入 3–4 天搭资产与 LoRA，后续 60 集边际算力极低。' },
+    liveai: { clipCost: 1.15, crewRate: 165, speed: 1.12, tier: 'LIVE-ACTION + AI SET', note: '写实演技天花板：棚内绿幕快拍人物特写，AI 生成宏大布景与奇幻特效，大幅压低外景转场费。' }
+  };
+
+  function calcPlan() {
+    const eps = Number(epS.value);
+    const crew = Number(crewS.value);
+    const reroll = Number(rerollS.value);
+    const cfg = pipeCfg[pipeS.value];
+    const shots = eps * 32;
+    const totalClips = Math.round(shots * reroll);
+    const gpuCost = Math.round(totalClips * cfg.clipCost);
+    const days = Math.max(7, Math.round((eps * 2.2 / Math.pow(crew, 0.72)) * cfg.speed + 5));
+    const laborAndPost = Math.round(days * crew * cfg.crewRate * 0.65);
+    const grandTotal = Math.round((gpuCost + laborAndPost) * 1.15);
+    const perEp = Math.round(grandTotal / eps);
+
+    document.getElementById('epOut').textContent = eps + ' 集（约 ' + shots.toLocaleString() + ' 镜）';
+    document.getElementById('crewOut').textContent = crew + ' 人' + (crew <= 2 ? '超个体' : crew <= 6 ? '精锐小队' : '并行制片组');
+    document.getElementById('rerollOut').textContent = reroll.toFixed(1) + '×（含返工冗余）';
+    document.getElementById('tierBadge').textContent = cfg.tier;
+    document.getElementById('daysOut').textContent = days + ' 天';
+    document.getElementById('gpuBudgetOut').textContent = '$' + gpuCost.toLocaleString();
+    document.getElementById('perEpOut').textContent = '$' + perEp.toLocaleString() + ' / 集';
+    document.getElementById('clipsOut').textContent = totalClips.toLocaleString() + ' 条';
+    document.getElementById('planSummary').textContent = cfg.note + ' 含 15% 应急备用金估算总盘子约 $' + grandTotal.toLocaleString() + '（工期 ' + days + ' 天）。';
+  }
+  [epS, crewS, pipeS, rerollS].forEach(el => el.addEventListener('input', calcPlan));
+  calcPlan();
+
+  // 2. 24-Checkpoint Filter, Search & Progress Tracker
+  let activePhase = 'all';
+  const cards = Array.from(document.querySelectorAll('.chk-card'));
+  const searchEl = document.getElementById('chkSearch');
+  const progEl = document.getElementById('chkProgress');
+  const visEl = document.getElementById('chkVisible');
+
+  function applyFilter() {
+    const q = searchEl.value.trim().toLowerCase();
+    let visible = 0;
+    for (const c of cards) {
+      const okPhase = activePhase === 'all' || c.dataset.phase === activePhase;
+      const okText = !q || c.dataset.text.includes(q);
+      const show = okPhase && okText;
+      c.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+    visEl.textContent = '当前显示：' + visible + ' 项';
+  }
+
+  function updateProgress() {
+    const checked = document.querySelectorAll('.flt-box:checked').length;
+    const pct = Math.round((checked / cards.length) * 100);
+    progEl.textContent = '飞行自检进度：' + checked + ' / ' + cards.length + ' 项已完成（' + pct + '%）';
+  }
+
+  document.getElementById('phasePills').addEventListener('click', (e) => {
+    const btn = e.target.closest('.f-btn');
+    if (!btn) return;
+    activePhase = btn.dataset.phase;
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
+    applyFilter();
+  });
+
+  searchEl.addEventListener('input', applyFilter);
+  document.getElementById('chkGrid').addEventListener('change', (e) => {
+    if (!e.target.classList.contains('flt-box')) return;
+    e.target.closest('.chk-card').classList.toggle('done', e.target.checked);
+    updateProgress();
+  });
+})();
+</script>
+</body>
+</html>
